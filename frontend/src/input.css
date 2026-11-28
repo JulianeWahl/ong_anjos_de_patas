@@ -1,1 +1,15 @@
+/* Fontes do Google Fonts (precisa vir antes do Tailwind) */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;500;600;700&display=swap");
+
 @import "tailwindcss";
+
+/* Identidade visual do projeto: mude aqui e o site inteiro acompanha */
+@theme {
+  /* Cores */
+  --color-primaria: #f99a3e;   /* classes: bg-primaria, text-primaria, border-primaria... */
+  --color-secundaria: #f7c98b; /* classes: bg-secundaria, text-secundaria, border-secundaria... */
+
+  /* Fontes */
+  --font-sans: "Poppins", sans-serif;      /* fonte principal: já vale para todo o site */
+  --font-titulo: "Fredoka One", cursive;   /* só para títulos: classe font-titulo */
+}
