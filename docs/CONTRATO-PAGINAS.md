@@ -6,10 +6,10 @@ Se alguma coisa aqui mudar, quem mudou atualiza este arquivo no mesmo Pull Reque
 ## O que a Sthe precisa fazer
 
 **1. Preparar o ambiente**
-- [ ] Atualizar a `main` e criar a branch `feature/frontend` a partir dela
-- [ ] `npm install -D tailwindcss @tailwindcss/cli`
-- [ ] Criar `frontend/src/input.css` com `@import "tailwindcss";`
-- [ ] Script no `package.json`: `"css": "tailwindcss -i frontend/src/input.css -o frontend/public/css/style.css --watch"`
+- [x] Atualizar a `main` e criar a branch `feature/frontend` a partir dela
+- [x] `npm install -D tailwindcss @tailwindcss/cli`
+- [x] Criar `frontend/src/input.css` com `@import "tailwindcss";`
+- [x] Script no `package.json`: `"css": "tailwindcss -i frontend/src/input.css -o frontend/public/css/style.css --watch"`
 
 **2. Partes comuns**
 - [ ] `views/partials/header.ejs`: logo + menu (Início, Sobre, Animais, Como ajudar, Contato), sem link para admin
