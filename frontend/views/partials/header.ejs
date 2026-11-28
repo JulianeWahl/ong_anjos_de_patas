@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-white text-stone-800">
+
+  <%# Menu do site público: NÃO tem link para /admin (regra do contrato) %>
+  <header class="bg-white">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+      <a href="/" class="font-titulo text-xl text-primaria md:hidden">Anjos de Patas</a>
+
+      <%# Desktop %>
+      <ul class="ml-auto hidden items-center gap-8 text-sm md:flex">
+        <li><a href="/" class="hover:text-primaria">Início</a></li>
+        <li><a href="/sobre" class="hover:text-primaria">Sobre nós</a></li>
+        <li><a href="/como-ajudar" class="hover:text-primaria">Como apoiar?</a></li>
+        <li><a href="/animais" class="hover:text-primaria">Adoção</a></li>
+        <li><a href="/#procura-se" class="hover:text-primaria">Procura-se</a></li>
+        <li><a href="/#eventos" class="hover:text-primaria">Eventos</a></li>
+        <li>
+          <a href="/contato" class="rounded-full bg-primaria px-8 py-2 font-medium text-white hover:brightness-95">Contato</a>
+        </li>
+      </ul>
+
+      <%# Celular: menu que abre e fecha sem JavaScript %>
+      <details class="relative md:hidden">
+        <summary class="cursor-pointer list-none rounded-full bg-primaria px-4 py-2 text-sm font-medium text-white">Menu</summary>
+        <ul class="absolute right-0 z-10 mt-2 w-48 space-y-1 rounded-xl bg-white p-3 text-sm shadow-lg">
+          <li><a href="/" class="block rounded px-2 py-1 hover:bg-secundaria/40">Início</a></li>
+          <li><a href="/sobre" class="block rounded px-2 py-1 hover:bg-secundaria/40">Sobre nós</a></li>
+          <li><a href="/como-ajudar" class="block rounded px-2 py-1 hover:bg-secundaria/40">Como apoiar?</a></li>
+          <li><a href="/animais" class="block rounded px-2 py-1 hover:bg-secundaria/40">Adoção</a></li>
+          <li><a href="/#procura-se" class="block rounded px-2 py-1 hover:bg-secundaria/40">Procura-se</a></li>
+          <li><a href="/#eventos" class="block rounded px-2 py-1 hover:bg-secundaria/40">Eventos</a></li>
+          <li><a href="/contato" class="block rounded px-2 py-1 hover:bg-secundaria/40">Contato</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
