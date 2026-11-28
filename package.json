@@ -11,7 +11,8 @@
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "typecheck": "tsc --noEmit",
-    "css": "tailwindcss -i frontend/src/input.css -o frontend/public/css/style.css --watch"
+    "css": "tailwindcss -i frontend/src/input.css -o frontend/public/css/style.css --watch",
+    "build:css": "tailwindcss -i frontend/src/input.css -o frontend/public/css/style.css --minify"
   },
   "keywords": [],
   "author": "",

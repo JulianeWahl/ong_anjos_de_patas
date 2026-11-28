@@ -6,3 +6,6 @@ node_modules
 
 # Fotos enviadas pelo admin
 /uploads
+
+# CSS gerado pelo Tailwind (npm run css / npm run build:css)
+/frontend/public/css/style.css
