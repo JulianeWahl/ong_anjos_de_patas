@@ -10,7 +10,7 @@
 
   <button type="button" data-dropdown-botao
           aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rotulo-<%= nome %>"
-          class="flex h-8 w-32 items-center justify-between rounded-lg border border-primaria bg-white px-3 text-xs
+          class="flex h-8 w-32 items-center justify-between rounded-full border border-primaria bg-white px-3 text-xs
                  transition hover:bg-secundaria/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-secundaria
                  group-data-[aberto]:ring-2 group-data-[aberto]:ring-secundaria">
     <span data-dropdown-valor>Todos</span>
@@ -21,11 +21,11 @@
   </button>
 
   <ul role="listbox" aria-labelledby="rotulo-<%= nome %>"
-      class="absolute left-0 top-full z-20 mt-1 hidden w-32 overflow-hidden rounded-xl border border-secundaria
+      class="absolute left-0 top-full z-20 mt-1 hidden w-32 overflow-hidden rounded-2xl border border-secundaria
              bg-white p-1 text-xs shadow-lg group-data-[aberto]:block">
     <% ['', ...opcoes].forEach((opcao, i) => { %>
       <li role="option" tabindex="-1" data-valor="<%= opcao %>" aria-selected="<%= i === 0 %>"
-          class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-1.5 outline-none
+          class="flex cursor-pointer items-center justify-between rounded-xl px-3 py-1.5 outline-none
                  hover:bg-secundaria/40 focus:bg-secundaria/40
                  aria-selected:bg-primaria aria-selected:font-medium aria-selected:text-white">
         <%= opcao || 'Todos' %>
