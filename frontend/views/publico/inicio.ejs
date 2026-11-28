@@ -1,0 +1,239 @@
+<%#
+  Página inicial (GET /). Variáveis do contrato:
+    titulo: string
+    destaques: Animal[]  (até 3 não adotados, mais recentes)
+
+  Ainda NÃO existem no backend (pedir à Juliane, ver docs/CONTRATO-PAGINAS.md):
+    perdidos: { id, nome, sexo, ondeSumiu, quando, fotoUrl }[]
+    eventos:  { id, titulo, imagemUrl, link }[]
+  Enquanto não vierem, as seções mostram a mensagem de lista vazia.
+%>
+<%
+  const perdidos = locals.perdidos ?? [];
+  const eventos = locals.eventos ?? [];
+%>
+<%- include('../partials/header') %>
+
+<%# overflow-clip corta as patinhas que passam da borda sem criar barra de rolagem interna %>
+<main class="overflow-clip">
+
+  <%# ---------- Hero ---------- %>
+  <section class="relative bg-primaria">
+    <%#
+      A foto é cortada do lado esquerdo, então fica colada na borda esquerda e no fundo da seção.
+      Ela fica "dentro do fluxo" para a altura do laranja acompanhar o tamanho da foto, sem cortar.
+      O texto da direita se alinha com a borda do conteúdo das outras seções (max-w-6xl).
+    %>
+    <div class="flex flex-col-reverse pt-10 md:flex-row">
+      <img src="/img/hero-cachorro.png" alt="Cachorro da ONG usando a bandana Anjos de Patas"
+           class="relative z-10 w-64 shrink-0 self-start md:w-80 md:self-end lg:w-96">
+
+      <div class="relative z-10 flex-1 px-4 pb-10 text-center md:pr-[max(1rem,calc((100vw_-_72rem)/2_+_1rem))] md:text-right">
+        <h1 class="font-titulo text-4xl text-stone-800 md:text-6xl">ONG ANJOS DE PATAS</h1>
+        <p class="mt-2 flex items-center justify-center gap-1 text-xl md:justify-end md:text-2xl">
+          CANOINHAS | SC
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+        </p>
+
+        <div class="mx-auto mt-6 max-w-md space-y-2 text-base text-stone-800 md:mr-0 md:text-lg">
+          <p>Cuidamos, protegemos e buscamos um lar para quem mais precisa.</p>
+          <p>Conheça nosso trabalho, ajude como puder e faça parte dessa história.</p>
+        </div>
+      </div>
+    </div>
+
+    <%- include('../partials/pata', { classe: 'absolute bottom-0 right-0 w-50 md:w-79' }) %>
+  </section>
+
+  <%# ---------- Doações / mensalista ---------- %>
+  <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
+    <div class="space-y-4">
+      <h2 class="border-l-4 border-primaria pl-3 text-xl">
+        Gostaria de contribuir para a família ONG Anjos de Patas como
+        <strong class="font-semibold text-primaria">MENSALISTA</strong>?
+      </h2>
+      <p class="text-sm">
+        Com doações a partir de <strong class="text-primaria">R$ 10</strong>, você ajuda a encher potinhos de ração,
+        garante cuidados de saúde e contribui para a proteção dos animais que mais precisam.
+      </p>
+      <p class="text-sm">
+        Doe o quanto e quando puder,
+        <em class="font-semibold text-primaria">todo gesto de amor transforma vidas!</em>
+      </p>
+      <p class="text-sm">
+        Para mais informações, entre em contato:<br>
+        <a href="https://wa.me/5547996709362" target="_blank" rel="noopener" class="font-medium hover:text-primaria">(47) 99670-9362</a>
+      </p>
+    </div>
+
+    <%# TODO: exportar os ícones do Figma para frontend/public/img/ %>
+    <ul class="space-y-4">
+      <li class="flex h-20 items-center justify-center rounded-xl bg-secundaria/60">
+        <img src="/img/doacao-racao.png" alt="Ração e alimentos" class="h-12">
+      </li>
+      <li class="flex h-20 items-center justify-center rounded-xl bg-secundaria/60">
+        <img src="/img/doacao-saude.png" alt="Remédios e cuidados de saúde" class="h-12">
+      </li>
+      <li class="flex h-20 items-center justify-center rounded-xl bg-secundaria/60">
+        <img src="/img/doacao-acessorios.png" alt="Cobertores, caminhas e acessórios" class="h-12">
+      </li>
+    </ul>
+  </section>
+
+  <%# ---------- Animais para adoção ---------- %>
+  <section class="relative py-10">
+    <%- include('../partials/pata', { classe: 'absolute -left-10 top-24 w-50 -scale-x-100 md:w-79' }) %>
+    <%- include('../partials/pata', { classe: 'absolute -right-8 bottom-10 w-50 md:w-79' }) %>
+
+    <div class="relative mx-auto max-w-6xl px-4">
+      <h2 class="border-l-4 border-primaria pl-3 text-xl">Conheça os animais para adoção</h2>
+      <p class="mt-1 text-sm">Seu melhor amigo pode estar aqui esperando por você!</p>
+
+      <%#
+        Filtros: por enquanto só VISUAIS.
+        O backend ainda não filtra e o banco não tem "sexo" nem "porte" (pedir à Juliane).
+        Quando existir, o form envia GET /animais?especie=...&sexo=...&idade=...&porte=...
+      %>
+      <%
+        const filtros = [
+          { nome: 'especie', rotulo: 'Animais', opcoes: ['Cachorro', 'Gato'] },
+          { nome: 'sexo',    rotulo: 'Sexo',    opcoes: ['Macho', 'Fêmea'] },
+          { nome: 'idade',   rotulo: 'Idade',   opcoes: ['Filhote', 'Adulto', 'Idoso'] },
+          { nome: 'porte',   rotulo: 'Porte',   opcoes: ['Pequeno', 'Médio', 'Grande'] },
+        ];
+      %>
+      <form action="/animais" method="get" class="mt-6 flex flex-wrap gap-6">
+        <% filtros.forEach((filtro) => { %>
+          <%- include('../partials/dropdown', filtro) %>
+        <% }) %>
+      </form>
+      <script src="/js/dropdown.js" defer></script>
+
+      <%#
+        TEMPORÁRIO: cards fixos só para montar o visual do Figma.
+        Remover este bloco (e a pasta frontend/public/img/temp/) antes do PR,
+        quando os animais vierem do banco pelos "destaques" logo abaixo.
+      %>
+      <%
+        const animaisTemp = [
+          { foto: '/img/temp/adocao-1.png' },
+          { foto: '/img/temp/adocao-2.png' },
+          { foto: '/img/temp/adocao-3.png' },
+          { foto: '/img/temp/adocao-4.png' },
+        ];
+      %>
+      <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <% animaisTemp.forEach((animal) => { %>
+          <li class="text-center">
+            <img src="<%= animal.foto %>" alt="Foto de animal para adoção"
+                 class="aspect-[255/322] w-full rounded-lg object-cover shadow-md">
+            <h3 class="mt-3 text-lg font-medium">Nome</h3>
+            <p class="mt-1 text-xs">Sexo</p>
+            <p class="mt-1 text-xs">Idade</p>
+            <p class="mt-1 text-xs">Porte</p>
+            <a href="/animais"
+               class="mt-4 inline-block rounded-md bg-primaria px-5 py-1.5 text-xs text-white hover:brightness-95">
+              Saiba mais sobre mim
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+      <%# FIM DO TEMPORÁRIO %>
+
+      <% if (destaques.length === 0) { %>
+        <%# TODO: voltar a mostrar esta mensagem quando os cards temporários saírem %>
+        <%# <p class="mt-10 text-center text-sm">No momento não há animais disponíveis para adoção.</p> %>
+      <% } else { %>
+        <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <% destaques.forEach((animal) => { %>
+            <li class="text-center">
+              <img src="<%= animal.fotoUrl || '/img/sem-foto.png' %>" alt="Foto de <%= animal.nome %>"
+                   class="aspect-[255/322] w-full rounded-lg object-cover shadow-md">
+              <h3 class="mt-3 font-medium"><%= animal.nome %></h3>
+              <p class="text-xs"><%= animal.especie %></p>
+              <% if (animal.idade !== null) { %>
+                <p class="text-xs"><%= animal.idade %> ano(s)</p>
+              <% } %>
+              <a href="/animais/<%= animal.id %>"
+                 class="mt-3 inline-block rounded-md bg-primaria px-4 py-1 text-xs text-white hover:brightness-95">
+                Saiba mais sobre mim
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+
+      <div class="mt-10 text-center">
+        <a href="/animais" class="inline-block rounded-full border-2 border-primaria px-6 py-2 text-sm font-medium text-primaria hover:bg-primaria hover:text-white">
+          Ver todos os animais
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <%# ---------- Procura-se ---------- %>
+  <section id="procura-se" class="relative mt-10 bg-primaria py-14">
+    <%- include('../partials/pata', { classe: 'absolute -left-10 bottom-6 w-50 -scale-x-100 md:w-79' }) %>
+
+    <div class="relative mx-auto max-w-6xl px-4">
+      <h2 class="border-l-4 border-white pl-3 text-xl">Animais que precisam voltar para casa</h2>
+      <p class="mt-1 text-sm"><span class="text-white">Tem alguma informação?</span> Nos ajude a encontrá-los</p>
+      <p class="text-xs italic">Têm famílias esperando por eles</p>
+
+      <% if (perdidos.length === 0) { %>
+        <p class="mt-10 text-center text-sm">Nenhum animal desaparecido no momento.</p>
+      <% } else { %>
+        <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <% perdidos.forEach((animal) => { %>
+            <li class="text-center">
+              <img src="<%= animal.fotoUrl || '/img/sem-foto.png' %>" alt="Foto de <%= animal.nome %>"
+                   class="aspect-[4/5] w-full rounded-lg object-cover shadow">
+              <h3 class="mt-3 font-medium"><%= animal.nome %></h3>
+              <p class="text-xs"><%= animal.sexo %></p>
+              <p class="text-xs"><%= animal.ondeSumiu %></p>
+              <p class="text-xs"><%= animal.quando %></p>
+              <a href="/contato"
+                 class="mt-3 inline-block rounded-md bg-white px-4 py-1 text-xs hover:bg-secundaria">
+                Entre em contato
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </div>
+  </section>
+
+  <%# ---------- Eventos ---------- %>
+  <section id="eventos" class="relative py-20">
+    <%- include('../partials/pata', { classe: 'absolute -right-8 top-28 w-50 md:w-79' }) %>
+
+    <div class="relative mx-auto max-w-6xl px-4">
+      <h2 class="border-l-4 border-primaria pl-3 text-xl">Nossos eventos recentes</h2>
+      <p class="mt-1 max-w-xl text-sm">
+        Fazemos ações cheias de amor e solidariedade, para promover adoções e arrecadar recursos para manter nossas atividades
+      </p>
+
+      <% if (eventos.length === 0) { %>
+        <p class="mt-10 text-center text-sm">Em breve divulgaremos nossos próximos eventos.</p>
+      <% } else { %>
+        <ul class="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <% eventos.forEach((evento) => { %>
+            <li class="text-center">
+              <img src="<%= evento.imagemUrl %>" alt="Cartaz do evento <%= evento.titulo %>"
+                   class="mx-auto aspect-[4/5] w-full max-w-64 object-cover shadow">
+              <a href="<%= evento.link %>"
+                 class="mt-4 inline-block rounded-md bg-secundaria px-4 py-1 text-xs hover:bg-primaria hover:text-white">
+                Veja mais informações
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/footer') %>
