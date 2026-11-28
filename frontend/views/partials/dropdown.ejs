@@ -1,0 +1,35 @@
+<%#
+  Dropdown personalizado na cor do projeto. Precisa do script /js/dropdown.js na página.
+  Uso (dentro de uma tag de include):
+    include('../partials/dropdown', { nome: 'sexo', rotulo: 'Sexo', opcoes: ['Macho', 'Fêmea'] })
+  A primeira opção é sempre "Todos" (valor vazio).
+%>
+<div class="group relative flex flex-col gap-1" data-dropdown>
+  <span class="pl-1 text-[10px]" id="rotulo-<%= nome %>"><%= rotulo %></span>
+  <input type="hidden" name="<%= nome %>" value="">
+
+  <button type="button" data-dropdown-botao
+          aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rotulo-<%= nome %>"
+          class="flex h-8 w-32 items-center justify-between rounded-lg border border-primaria bg-white px-3 text-xs
+                 transition hover:bg-secundaria/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-secundaria
+                 group-data-[aberto]:ring-2 group-data-[aberto]:ring-secundaria">
+    <span data-dropdown-valor>Todos</span>
+    <svg class="h-3 w-3 text-primaria transition-transform group-data-[aberto]:rotate-180"
+         viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <ul role="listbox" aria-labelledby="rotulo-<%= nome %>"
+      class="absolute left-0 top-full z-20 mt-1 hidden w-32 overflow-hidden rounded-xl border border-secundaria
+             bg-white p-1 text-xs shadow-lg group-data-[aberto]:block">
+    <% ['', ...opcoes].forEach((opcao, i) => { %>
+      <li role="option" tabindex="-1" data-valor="<%= opcao %>" aria-selected="<%= i === 0 %>"
+          class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-1.5 outline-none
+                 hover:bg-secundaria/40 focus:bg-secundaria/40
+                 aria-selected:bg-primaria aria-selected:font-medium aria-selected:text-white">
+        <%= opcao || 'Todos' %>
+      </li>
+    <% }) %>
+  </ul>
+</div>
