@@ -4,5 +4,5 @@ node_modules
 
 /backend/src/generated/prisma
 
-# Fotos enviadas pelo admin
-/uploads
+# CSS gerado pelo Tailwind (npm run css / npm run build)
+/frontend/public/css/style.css

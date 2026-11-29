@@ -1,8 +1,18 @@
+import { randomUUID } from "node:crypto";
 import { Router } from "express";
-import type { Request } from "express";
+import type { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import { prisma } from "../lib/prisma.js";
+import type { Animal } from "../generated/prisma/client.js";
 import { exigirLogin } from "../middleware/auth.js";
+import {
+  lerValores,
+  validarAnimal,
+  receberFormulario,
+  prepararFoto,
+  type Valores,
+  type Erros,
+} from "../lib/form-animal.js";
 
 // Tudo aqui fica sob /admin (ver server.ts).
 export const adminRouter = Router();
@@ -74,18 +84,114 @@ adminRouter.post("/animais/:id/adotado", async (req, res, next) => {
   res.redirect("/admin");
 });
 
-// Remover
+// Remover (a foto é apagada junto pelo banco: onDelete Cascade)
 adminRouter.post("/animais/:id/remover", async (req, res, next) => {
   const resultado = await prisma.animal.deleteMany({ where: { id: req.params.id } });
   if (resultado.count === 0) return next();
 
-  // TODO (passo do multer): apagar também o arquivo da foto.
   req.session.mensagem = "Animal removido";
   res.redirect("/admin");
 });
 
-// TODO (próximo passo, com zod + multer):
-//   GET  /admin/animais/novo
-//   POST /admin/animais
-//   GET  /admin/animais/:id/editar
-//   POST /admin/animais/:id
+// ================= Cadastrar e editar =================
+// Os dois usam a mesma view (admin/form-animal.ejs):
+//   animal  → null no cadastro, o animal atual na edição
+//   erros   → { campo: "mensagem" }; vazio quando não há erro
+//   valores → o que vai dentro dos campos (o que a pessoa digitou, ou os dados atuais)
+
+function mostrarFormulario(
+  res: Response,
+  animal: Animal | null,
+  valores: Valores,
+  erros: Erros = {},
+  status = 200
+) {
+  res.status(status).render("admin/form-animal", {
+    titulo: animal ? `Editar ${animal.nome}` : "Cadastrar animal",
+    animal,
+    erros,
+    valores,
+  });
+}
+
+function valoresDoAnimal(animal: Animal): Valores {
+  return {
+    nome: animal.nome,
+    especie: animal.especie,
+    idade: animal.idade === null ? "" : String(animal.idade),
+    descricao: animal.descricao ?? "",
+  };
+}
+
+// Valida texto + foto. Devolve os dados prontos ou os erros para reexibir.
+async function processarFormulario(req: Request, res: Response) {
+  const valores = lerValores(req.body);
+  const validacao = validarAnimal(valores);
+  const erros: Erros = validacao.ok ? {} : { ...validacao.erros };
+
+  let foto: Uint8Array<ArrayBuffer> | null = null;
+  if (res.locals.erroFoto) {
+    erros.foto = res.locals.erroFoto;
+  } else if (req.file) {
+    foto = await prepararFoto(req.file);
+    if (!foto) erros.foto = "Não foi possível ler a imagem. Envie uma foto em JPG, PNG ou WebP";
+  }
+
+  if (!validacao.ok || erros.foto) return { ok: false as const, valores, erros };
+  return { ok: true as const, dados: validacao.dados, foto };
+}
+
+adminRouter.get("/animais/novo", (req, res) => {
+  mostrarFormulario(res, null, {});
+});
+
+adminRouter.post("/animais", receberFormulario, async (req, res) => {
+  const resultado = await processarFormulario(req, res);
+  if (!resultado.ok) return mostrarFormulario(res, null, resultado.valores, resultado.erros, 400);
+
+  const { dados, foto } = resultado;
+  const fotoId = randomUUID();
+  await prisma.animal.create({
+    data: {
+      ...dados,
+      fotoUrl: foto ? `/fotos/${fotoId}` : null,
+      ...(foto && { foto: { create: { id: fotoId, dados: foto } } }),
+    },
+  });
+
+  req.session.mensagem = `${dados.nome} foi cadastrado`;
+  res.redirect("/admin");
+});
+
+adminRouter.get("/animais/:id/editar", async (req, res, next) => {
+  const animal = await prisma.animal.findUnique({ where: { id: req.params.id } });
+  if (!animal) return next();
+  mostrarFormulario(res, animal, valoresDoAnimal(animal));
+});
+
+adminRouter.post("/animais/:id", receberFormulario, async (req, res, next) => {
+  const animal = await prisma.animal.findUnique({ where: { id: String(req.params.id) } });
+  if (!animal) return next();
+
+  const resultado = await processarFormulario(req, res);
+  if (!resultado.ok) return mostrarFormulario(res, animal, resultado.valores, resultado.erros, 400);
+
+  const { dados, foto } = resultado;
+  if (foto) {
+    // Foto nova: troca a antiga (id novo, para o navegador não mostrar a velha do cache).
+    const fotoId = randomUUID();
+    await prisma.$transaction([
+      prisma.foto.deleteMany({ where: { animalId: animal.id } }),
+      prisma.animal.update({
+        where: { id: animal.id },
+        data: { ...dados, fotoUrl: `/fotos/${fotoId}`, foto: { create: { id: fotoId, dados: foto } } },
+      }),
+    ]);
+  } else {
+    // Campo de foto vazio: mantém a atual.
+    await prisma.animal.update({ where: { id: animal.id }, data: dados });
+  }
+
+  req.session.mensagem = `${dados.nome} foi atualizado`;
+  res.redirect("/admin");
+});
