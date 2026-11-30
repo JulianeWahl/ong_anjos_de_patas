@@ -37,7 +37,7 @@
           </svg>
         </p>
 
-        <div class="mx-auto mt-6 max-w-md space-y-2 text-base text-stone-800 md:mr-0 md:text-lg">
+        <div class="mx-auto mt-10 max-w-md space-y-2 text-base text-stone-800 md:mr-0 md:text-lg">
           <p>Cuidamos, protegemos e buscamos um lar para quem mais precisa.</p>
           <p>Conheça nosso trabalho, ajude como puder e faça parte dessa história.</p>
         </div>
@@ -126,15 +126,15 @@
       %>
       <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <% animaisTemp.forEach((animal) => { %>
-          <li class="text-center">
+          <li class="rounded-2xl bg-white p-3 pb-5 text-center shadow-sm">
             <img src="<%= animal.foto %>" alt="Foto de animal para adoção"
-                 class="aspect-[255/322] w-full rounded-lg object-cover shadow-md">
+                 class="aspect-[255/322] w-full rounded-xl object-cover">
             <h3 class="mt-3 text-lg font-medium">Nome</h3>
             <p class="mt-1 text-xs">Sexo</p>
             <p class="mt-1 text-xs">Idade</p>
             <p class="mt-1 text-xs">Porte</p>
             <a href="/animais"
-               class="mt-4 inline-block rounded-md bg-primaria px-5 py-1.5 text-xs text-white hover:brightness-95">
+               class="mt-4 inline-block rounded-full bg-primaria px-5 py-1.5 text-xs text-white hover:brightness-95">
               Saiba mais sobre mim
             </a>
           </li>
@@ -148,16 +148,16 @@
       <% } else { %>
         <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <% destaques.forEach((animal) => { %>
-            <li class="text-center">
+            <li class="rounded-2xl bg-white p-3 pb-5 text-center shadow-sm">
               <img src="<%= animal.fotoUrl || '/img/sem-foto.png' %>" alt="Foto de <%= animal.nome %>"
-                   class="aspect-[255/322] w-full rounded-lg object-cover shadow-md">
+                   class="aspect-[255/322] w-full rounded-xl object-cover">
               <h3 class="mt-3 font-medium"><%= animal.nome %></h3>
               <p class="text-xs"><%= animal.especie %></p>
               <% if (animal.idade !== null) { %>
                 <p class="text-xs"><%= animal.idade %> ano(s)</p>
               <% } %>
               <a href="/animais/<%= animal.id %>"
-                 class="mt-3 inline-block rounded-md bg-primaria px-4 py-1 text-xs text-white hover:brightness-95">
+                 class="mt-4 inline-block rounded-full bg-primaria px-5 py-1.5 text-xs text-white hover:brightness-95">
                 Saiba mais sobre mim
               </a>
             </li>
@@ -188,26 +188,29 @@
         quando os animais perdidos vierem do banco pelos "perdidos" logo abaixo.
       %>
       <%
+        // Dados fictícios (mock), só para definir o visual
         const perdidosTemp = [
-          { foto: '/img/temp/procura-1.png' },
-          { foto: '/img/temp/procura-2.png' },
-          { foto: '/img/temp/procura-3.png' },
-          { foto: '/img/temp/procura-4.png' },
+          { foto: '/img/temp/procura-1.png', nome: 'Pretinha', sexo: 'Fêmea', ondeSumiu: 'Bairro Centro',           quando: '12/11/2026' },
+          { foto: '/img/temp/procura-2.png', nome: 'Bolinha',  sexo: 'Macho', ondeSumiu: 'Bairro Piedade',          quando: '05/11/2026' },
+          { foto: '/img/temp/procura-3.png', nome: 'Mel',      sexo: 'Fêmea', ondeSumiu: 'Bairro Água Verde',       quando: '28/10/2026' },
+          { foto: '/img/temp/procura-4.png', nome: 'Thor',     sexo: 'Macho', ondeSumiu: 'Bairro Jardim Esperança', quando: '19/10/2026' },
         ];
       %>
       <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <% perdidosTemp.forEach((animal) => { %>
-          <li class="text-center">
-            <img src="<%= animal.foto %>" alt="Foto de animal desaparecido"
-                 class="aspect-[255/322] w-full rounded-lg object-cover shadow-md">
-            <h3 class="mt-3 text-lg font-medium">Nome</h3>
-            <p class="mt-1 text-xs">Sexo</p>
-            <p class="mt-1 text-xs">Onde sumiu</p>
-            <p class="mt-1 text-xs">Quando</p>
-            <a href="/contato"
-               class="mt-4 inline-block rounded-md bg-white px-5 py-1.5 text-xs hover:bg-secundaria">
-              Entre em contato
-            </a>
+          <li class="rounded-2xl bg-white p-3 pb-5 text-left shadow-sm">
+            <img src="<%= animal.foto %>" alt="Foto de <%= animal.nome %>"
+                 class="aspect-[255/322] w-full rounded-xl object-cover">
+            <div class="px-3">
+              <h3 class="mt-3 text-lg font-medium"><%= animal.nome %></h3>
+              <p class="mt-1 text-xs"><span class="font-semibold">Sexo:</span> <%= animal.sexo %></p>
+              <p class="mt-1 text-xs"><span class="font-semibold">Onde sumiu:</span> <%= animal.ondeSumiu %></p>
+              <p class="mt-1 text-xs"><span class="font-semibold">Quando:</span> <%= animal.quando %></p>
+              <a href="/contato"
+                 class="mt-4 inline-block rounded-full bg-primaria px-5 py-1.5 text-xs text-white hover:brightness-95">
+                Entre em contato
+              </a>
+            </div>
           </li>
         <% }) %>
       </ul>
@@ -219,17 +222,19 @@
       <% } else { %>
         <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <% perdidos.forEach((animal) => { %>
-            <li class="text-center">
+            <li class="rounded-2xl bg-white p-3 pb-5 text-left shadow-sm">
               <img src="<%= animal.fotoUrl || '/img/sem-foto.png' %>" alt="Foto de <%= animal.nome %>"
-                   class="aspect-[255/322] w-full rounded-lg object-cover shadow-md">
-              <h3 class="mt-3 text-lg font-medium"><%= animal.nome %></h3>
-              <p class="mt-1 text-xs"><%= animal.sexo %></p>
-              <p class="mt-1 text-xs"><%= animal.ondeSumiu %></p>
-              <p class="mt-1 text-xs"><%= animal.quando %></p>
-              <a href="/contato"
-                 class="mt-4 inline-block rounded-md bg-white px-5 py-1.5 text-xs hover:bg-secundaria">
-                Entre em contato
-              </a>
+                   class="aspect-[255/322] w-full rounded-xl object-cover">
+              <div class="px-3">
+                <h3 class="mt-3 text-lg font-medium"><%= animal.nome %></h3>
+                <p class="mt-1 text-xs"><span class="font-semibold">Sexo:</span> <%= animal.sexo %></p>
+                <p class="mt-1 text-xs"><span class="font-semibold">Onde sumiu:</span> <%= animal.ondeSumiu %></p>
+                <p class="mt-1 text-xs"><span class="font-semibold">Quando:</span> <%= animal.quando %></p>
+                <a href="/contato"
+                   class="mt-4 inline-block rounded-full bg-primaria px-5 py-1.5 text-xs text-white hover:brightness-95">
+                  Entre em contato
+                </a>
+              </div>
             </li>
           <% }) %>
         </ul>
@@ -266,7 +271,7 @@
             <img src="<%= evento.imagem %>" alt="Cartaz do evento <%= evento.titulo %>"
                  class="h-auto w-full max-w-64 shadow-md">
             <a href="#"
-               class="mt-4 inline-block rounded-md bg-secundaria px-5 py-1.5 text-xs hover:bg-primaria hover:text-white">
+               class="mt-4 inline-block rounded-full bg-secundaria px-5 py-1.5 text-xs hover:bg-primaria hover:text-white">
               Veja mais informações
             </a>
           </li>
@@ -284,7 +289,7 @@
               <img src="<%= evento.imagemUrl %>" alt="Cartaz do evento <%= evento.titulo %>"
                    class="h-auto w-full max-w-64 shadow-md">
               <a href="<%= evento.link %>"
-                 class="mt-4 inline-block rounded-md bg-secundaria px-5 py-1.5 text-xs hover:bg-primaria hover:text-white">
+                 class="mt-4 inline-block rounded-full bg-secundaria px-5 py-1.5 text-xs hover:bg-primaria hover:text-white">
                 Veja mais informações
               </a>
             </li>
