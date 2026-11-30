@@ -3,3 +3,6 @@ node_modules
 .env
 
 /backend/src/generated/prisma
+
+# CSS gerado pelo Tailwind (npm run css / npm run build)
+/frontend/public/css/style.css
