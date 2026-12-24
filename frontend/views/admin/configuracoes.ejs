@@ -1,0 +1,98 @@
+<%#
+  Configurações do site (GET /admin/configuracoes).
+  Variáveis: titulo
+  Opcionais (quando o backend guardar os contatos): contatos: { whatsapp, instagram, facebook, email, telefone },
+                                                    erros: Record<string,string>
+
+  TEMPORÁRIO: o formulário ainda NÃO salva. Falta no backend (pedir à Juliane): onde guardar os contatos
+  (tabela no Prisma), POST /admin/configuracoes e o site público lendo esses valores.
+  Os valores padrão abaixo são os que hoje estão escritos direto no footer.ejs e no inicio.ejs.
+%>
+<%- include('../partials/admin-topo', { atual: 'configuracoes' }) %>
+
+<%
+  const padrao = {
+    whatsapp: '(47) 99670-9362',
+    instagram: 'https://www.instagram.com/onganjosdepatascanoinhassc/',
+    facebook: '',
+    email: '',
+    telefone: '',
+  };
+  const c = Object.assign({}, padrao, locals.contatos || {});
+  const e = locals.erros || {};
+
+  const campos = [
+    { nome: 'whatsapp', rotulo: 'WhatsApp', tipo: 'tel', dica: 'Com DDD. Usado no botão de WhatsApp do site.', exemplo: '(47) 99999-9999' },
+    { nome: 'email', rotulo: 'E-mail', tipo: 'email', dica: 'Vazio = não aparece no site.', exemplo: 'contato@exemplo.org' },
+    { nome: 'instagram', rotulo: 'Instagram', tipo: 'url', dica: 'Link completo do perfil.', exemplo: 'https://www.instagram.com/seu_perfil/' },
+    { nome: 'facebook', rotulo: 'Facebook', tipo: 'url', dica: 'Link completo da página. Vazio = não aparece no site.', exemplo: 'https://www.facebook.com/sua_pagina' },
+    { nome: 'telefone', rotulo: 'Telefone fixo', tipo: 'tel', dica: 'Vazio = não aparece no site.', exemplo: '(47) 3333-3333' },
+  ];
+%>
+
+<main class="max-w-4xl px-4 py-12 md:pl-28">
+  <h1 class="text-2xl font-semibold">Configurações do site</h1>
+  <p class="mt-2 text-sm text-stone-500">Contatos exibidos no rodapé e nas seções do site.</p>
+  <p class="mt-4 rounded-xl bg-secundaria/40 px-4 py-3 text-sm">🚧 Em desenvolvimento: o formulário ainda não salva.</p>
+
+  <form method="POST" action="/admin/configuracoes" class="mt-8 space-y-6"
+        onsubmit="event.preventDefault(); alert('Salvar ainda não está ligado ao backend.')">
+    <h2 class="text-lg font-semibold">Contatos</h2>
+
+    <%# 2 colunas no desktop: WhatsApp | E-mail, Instagram | Facebook, Telefone embaixo %>
+    <div class="grid gap-x-12 gap-y-6 md:grid-cols-2">
+    <% campos.forEach((campo) => { %>
+      <% if (campo.nome === 'whatsapp') { %>
+        <%#
+          WhatsApp aceita vários números: todos os campos têm name="whatsapp" (o servidor recebe uma lista).
+          O botão "+" ao lado do primeiro campo cria outro campo (frontend/public/js/configuracoes.js).
+        %>
+        <% const numeros = [].concat(c.whatsapp || ''); %>
+        <% const classeInput = 'w-full rounded-xl border px-4 py-2.5 focus:border-primaria focus:outline-none ' + (e.whatsapp ? 'border-red-500' : 'border-stone-300'); %>
+        <% const classeBotao = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-stone-300 text-xl leading-none text-stone-500 transition hover:border-primaria hover:bg-secundaria/30 hover:text-primaria active:scale-95'; %>
+        <div data-whatsapps>
+          <label for="whatsapp" class="text-sm font-medium">WhatsApp</label>
+          <div data-lista class="mt-1 space-y-2">
+            <% numeros.forEach((numero, i) => { %>
+              <div class="flex gap-2" data-linha>
+                <input <%- i === 0 ? 'id="whatsapp"' : '' %> name="whatsapp" type="tel" value="<%= numero %>" placeholder="<%= campo.exemplo %>" class="<%= classeInput %>">
+                <% if (i === 0) { %>
+                  <button type="button" data-adicionar title="Adicionar outro número" aria-label="Adicionar outro número de WhatsApp" class="<%= classeBotao %>">+</button>
+                <% } else { %>
+                  <button type="button" data-remover title="Remover este número" aria-label="Remover este número de WhatsApp" class="<%= classeBotao %>">×</button>
+                <% } %>
+              </div>
+            <% }) %>
+          </div>
+          <template data-modelo>
+            <div class="flex gap-2" data-linha>
+              <input name="whatsapp" type="tel" placeholder="<%= campo.exemplo %>" class="<%= classeInput %>">
+              <button type="button" data-remover title="Remover este número" aria-label="Remover este número de WhatsApp" class="<%= classeBotao %>">×</button>
+            </div>
+          </template>
+          <p class="mt-1 text-xs text-stone-500"><%= campo.dica %> Use o + para cadastrar mais de um número.</p>
+          <% if (e.whatsapp) { %><p class="mt-1 text-sm text-red-600"><%= e.whatsapp %></p><% } %>
+        </div>
+      <% return; } %>
+      <div>
+        <label for="<%= campo.nome %>" class="text-sm font-medium"><%= campo.rotulo %></label>
+        <input id="<%= campo.nome %>" name="<%= campo.nome %>" type="<%= campo.tipo %>"
+               value="<%= c[campo.nome] %>" placeholder="<%= campo.exemplo %>"
+               class="mt-1 w-full rounded-xl border px-4 py-2.5 focus:border-primaria focus:outline-none <%= e[campo.nome] ? 'border-red-500' : 'border-stone-300' %>">
+        <p class="mt-1 text-xs text-stone-500"><%= campo.dica %></p>
+        <% if (e[campo.nome]) { %><p class="mt-1 text-sm text-red-600"><%= e[campo.nome] %></p><% } %>
+      </div>
+    <% }) %>
+    </div>
+
+    <div class="flex items-center gap-3 pt-2">
+      <button type="submit"
+              class="rounded-full bg-primaria px-8 py-2.5 font-medium text-white transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primaria/50 hover:brightness-105 active:translate-y-0 active:scale-95 active:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+        Salvar contatos
+      </button>
+    </div>
+  </form>
+</main>
+
+<script src="/js/configuracoes.js" defer></script>
+<%- include('../partials/admin-rodape') %>

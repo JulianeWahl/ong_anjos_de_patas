@@ -1,0 +1,35 @@
+<%# Login do admin (GET /admin/login). Variáveis: titulo, erro: string | null %>
+<%- include('../partials/admin-topo', { semFaixa: true }) %>
+
+<main class="flex min-h-screen items-center justify-center bg-fundo p-4">
+  <div class="grid min-h-[42rem] w-full max-w-4xl overflow-hidden rounded-xl bg-fundo shadow-xl ring-1 ring-black/5 md:grid-cols-[0.85fr_1fr]">
+
+    <%# Lado esquerdo (só no desktop): texto no alto e o Caramelo parado (quadro 059, olhando para a frente) colado na base do bloco %>
+    <div class="hidden flex-col items-center justify-between bg-primaria pt-16 md:flex">
+      <p class="font-titulo text-4xl tracking-wide text-white">BEM-VINDA</p>
+      <img src="/caramelo/frames/059.webp" alt="Cachorro caramelo com a bandana da ONG Anjos de Patas" class="h-80">
+    </div>
+
+    <%# Lado direito: formulário %>
+    <div class="flex flex-col justify-between px-8 py-12 sm:px-14">
+      <div class="my-auto">
+        <h1 class="text-center text-4xl font-semibold">Login</h1>
+
+        <% if (erro) { %><p class="mt-6 text-center text-sm text-red-600"><%= erro %></p><% } %>
+
+        <form method="POST" action="/admin/login" class="mt-10 space-y-8">
+          <input type="email" name="email" placeholder="E-mail" required autocomplete="username"
+                 class="w-full border-0 border-b border-stone-400 bg-transparent px-0 py-2 placeholder:text-stone-500 focus:border-primaria focus:outline-none focus:ring-0">
+          <input type="password" name="password" placeholder="Senha" required autocomplete="current-password"
+                 class="w-full border-0 border-b border-stone-400 bg-transparent px-0 py-2 placeholder:text-stone-500 focus:border-primaria focus:outline-none focus:ring-0">
+          <button type="submit"
+                  class="w-full rounded-xl bg-primaria py-3.5 text-lg font-medium text-white hover:brightness-95">Entrar</button>
+        </form>
+      </div>
+
+      <p class="mt-10 text-center text-xs text-stone-500">🚧 Tela em desenvolvimento</p>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/admin-rodape', { semFaixa: true }) %>

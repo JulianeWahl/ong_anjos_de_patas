@@ -6,18 +6,20 @@ Se alguma coisa aqui mudar, quem mudou atualiza este arquivo no mesmo Pull Reque
 ## O que a Sthe precisa fazer
 
 **1. Preparar o ambiente**
-- [ ] Atualizar a `main` e criar a branch `feature/frontend` a partir dela
-- [ ] `npm install -D tailwindcss @tailwindcss/cli`
-- [ ] Criar `frontend/src/input.css` com `@import "tailwindcss";`
-- [ ] Script no `package.json`: `"css": "tailwindcss -i frontend/src/input.css -o frontend/public/css/style.css --watch"`
+- [x] Atualizar a `main` e criar a branch `feature/frontend` a partir dela
+- [x] `npm install -D tailwindcss @tailwindcss/cli`
+- [x] Criar `frontend/src/input.css` com `@import "tailwindcss";`
+- [x] Script no `package.json`: `"css": "tailwindcss -i frontend/src/input.css -o frontend/public/css/style.css --watch"`
 
 **2. Partes comuns**
-- [ ] `views/partials/header.ejs`: logo + menu (Início, Sobre, Animais, Como ajudar, Contato), sem link para admin
-- [ ] `views/partials/footer.ejs`
-- [ ] `public/img/`: logo e `sem-foto.png`
+- [x] `views/partials/header.ejs`: logo + menu (Início, Sobre, Animais, Como ajudar, Contato), sem link para admin
+- [x] `views/partials/footer.ejs`
+- [x] `public/img/`: logo
+- [ ] `public/img/`: `sem-foto.png`
 
 **3. Site público**
-- [ ] `publico/inicio.ejs`, `publico/animais.ejs` (galeria + mensagem de lista vazia), `publico/sobre.ejs`,
+- [x] `publico/inicio.ejs`
+- [ ] `publico/animais.ejs` (galeria + mensagem de lista vazia), `publico/sobre.ejs`,
       `publico/como-ajudar.ejs`, `publico/contato.ejs`, `publico/404.ejs`, (opcional) `publico/animal.ejs`
 
 **4. Painel do admin**

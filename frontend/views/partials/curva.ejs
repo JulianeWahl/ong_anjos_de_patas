@@ -1,0 +1,16 @@
+<%#
+  Curva de transição entre duas seções de cores diferentes.
+  Coloque entre as duas seções. Uso (dentro de uma tag de include):
+    include('../partials/curva', { de: 'text-primaria', para: 'bg-white' })
+    include('../partials/curva', { de: 'text-white', para: 'bg-primaria', espelhar: true })
+
+  de:       cor da seção de CIMA (classe text-*), que "escorre" em curva
+  para:     cor da seção de BAIXO (classe bg-*)
+  espelhar: true inverte a curva na horizontal, para variar entre as transições
+%>
+<div aria-hidden="true" class="<%= para %>">
+  <svg class="-mt-px block h-10 w-full md:h-16 <%= de %> <%= locals.espelhar ? '-scale-x-100' : '' %>"
+       viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor">
+    <path d="M0,0 H1440 V22 C1260,70 1020,78 760,52 C520,28 260,26 0,60 Z"/>
+  </svg>
+</div>

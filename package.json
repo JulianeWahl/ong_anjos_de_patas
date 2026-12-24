@@ -12,6 +12,7 @@
     "db:generate": "prisma generate",
     "typecheck": "tsc --noEmit",
     "css": "tailwindcss -i frontend/src/input.css -o frontend/public/css/style.css --watch",
+    "build:css": "tailwindcss -i frontend/src/input.css -o frontend/public/css/style.css --minify",
     "build": "prisma generate && tailwindcss -i frontend/src/input.css -o frontend/public/css/style.css --minify",
     "db:deploy": "prisma migrate deploy"
   },

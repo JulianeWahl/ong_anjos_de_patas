@@ -1,1 +1,133 @@
+/* Fontes do Google Fonts (precisa vir antes do Tailwind) */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;500;600;700&display=swap");
+
 @import "tailwindcss";
+
+/* Identidade visual do projeto: mude aqui e o site inteiro acompanha */
+@theme {
+  /* Cores */
+  --color-primaria: #f99a3e;   /* classes: bg-primaria, text-primaria, border-primaria... */
+  --color-secundaria: #f7c98b; /* classes: bg-secundaria, text-secundaria, border-secundaria... */
+  --color-fundo: #ffffff;      /* branco do fundo das páginas. classes: bg-fundo, text-fundo, border-fundo... */
+
+  /* Fontes */
+  --font-sans: "Poppins", sans-serif;      /* fonte principal: já vale para todo o site */
+  --font-titulo: "Fredoka One", cursive;   /* só para títulos: classe font-titulo */
+}
+
+/* ---------- Cards de doação (seção mensalista) ----------
+   Personalidade "playful": curvas com leve overshoot (ease-out-back).
+   1) Destaque ao rolar: o card dá um pulinho quando aparece na tela; os 3 em sequência (--atraso).
+   2) Secundária: o ícone "salta" logo depois do card.
+   3) Ambiente: o ícone flutua devagar, cada card fora de sincronia.
+   Hover: o card levanta e o ícone cresce/inclina um pouco.
+*/
+@layer components {
+  .card-doacao {
+    --mola: cubic-bezier(0.34, 1.56, 0.64, 1); /* ease-out-back suave, ~10% de overshoot */
+    transition:
+      transform 220ms var(--mola),
+      box-shadow 220ms ease-out,
+      background-color 180ms ease-out;
+  }
+  .card-doacao:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px -12px rgb(249 154 62 / 0.55);
+    background-color: color-mix(in srgb, var(--color-secundaria) 85%, white);
+  }
+
+  .card-doacao__icone {
+    display: inline-block;
+    transition: transform 220ms var(--mola);
+  }
+  .card-doacao:hover .card-doacao__icone {
+    transform: scale(1.08) rotate(-3deg);
+  }
+
+  /* Flutuação ambiente: cada card começa num ponto diferente do ciclo */
+  .card-doacao__img {
+    animation: flutuar 3.2s ease-in-out infinite;
+  }
+  .card-doacao:nth-child(2) .card-doacao__img { animation-delay: -1.1s; }
+  .card-doacao:nth-child(3) .card-doacao__img { animation-delay: -2.2s; }
+
+  /* Destaque ao rolar: os cards ficam SEMPRE visíveis; quando aparecem na tela durante
+     o scroll (classe "revelado", via /js/revelar.js), dão um pulinho em sequência (--atraso)
+     e o ícone "salta" logo depois. Sem "fill-mode", então o hover continua funcionando. */
+  .card-doacao[data-revelar].revelado {
+    animation: card-destacar 520ms var(--mola) var(--atraso, 0ms);
+  }
+  .card-doacao[data-revelar].revelado .card-doacao__icone {
+    animation: icone-saltar 420ms var(--mola) calc(var(--atraso, 0ms) + 140ms);
+  }
+}
+
+@keyframes card-destacar {
+  0%   { transform: none; }
+  40%  { transform: translateY(-8px) scale(1.03); box-shadow: 0 12px 24px -12px rgb(249 154 62 / 0.55); }
+  100% { transform: none; }
+}
+@keyframes icone-saltar {
+  0%   { transform: none; }
+  50%  { transform: scale(1.15) rotate(-4deg); }
+  100% { transform: none; }
+}
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* Quem pediu menos movimento no sistema vê tudo parado e visível */
+@media (prefers-reduced-motion: reduce) {
+  .card-doacao,
+  .card-doacao__icone,
+  .card-doacao__img,
+  .card-doacao[data-revelar].revelado,
+  .card-doacao[data-revelar].revelado .card-doacao__icone {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Barra de rolagem da página na cor principal, cerca de 20% mais fina que a padrão */
+@layer base {
+  /* O Tailwind v4 deixa o cursor dos botões como seta; aqui volta a ser a mãozinha (como nos links) */
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="file"]::file-selector-button {
+    cursor: pointer;
+  }
+
+  /* A navbar é fixa: ao clicar em /#secao, para um pouco antes para o título não ficar escondido atrás dela */
+  html {
+    scroll-padding-top: 6rem;
+    scroll-behavior: smooth;
+  }
+
+  /* Chrome, Edge, Safari */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #fdf1e4;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primaria);
+    border-radius: 9999px;
+    border: 2px solid #fdf1e4;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--color-primaria) 85%, black);
+  }
+
+  /* Firefox (não aceita as regras acima; "thin" é o mais próximo de 20% mais fina) */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--color-primaria) #fdf1e4;
+      scrollbar-width: thin;
+    }
+  }
+}
