@@ -92,6 +92,14 @@
 
 /* Barra de rolagem da página na cor principal, cerca de 20% mais fina que a padrão */
 @layer base {
+  /* O Tailwind v4 deixa o cursor dos botões como seta; aqui volta a ser a mãozinha (como nos links) */
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="file"]::file-selector-button {
+    cursor: pointer;
+  }
+
   /* A navbar é fixa: ao clicar em /#secao, para um pouco antes para o título não ficar escondido atrás dela */
   html {
     scroll-padding-top: 6rem;
