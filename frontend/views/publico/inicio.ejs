@@ -69,16 +69,21 @@
       </p>
     </div>
 
-    <%# TODO: exportar os ícones do Figma para frontend/public/img/ %>
+    <%#
+      Cards animados (estilos em frontend/src/input.css, seção "Cards de doação"):
+      entram em sequência ao aparecer na tela (data-revelar + /js/revelar.js),
+      o ícone flutua devagar e reage ao passar o mouse.
+      --atraso = ordem de entrada de cada card.
+    %>
     <ul class="space-y-4">
-      <li class="flex h-20 items-center justify-center rounded-xl bg-secundaria/60">
-        <img src="/img/doacao-racao.png" alt="Ração e alimentos" class="h-12">
+      <li class="card-doacao flex h-20 items-center justify-center rounded-xl bg-secundaria/60" data-revelar style="--atraso: 0ms">
+        <span class="card-doacao__icone"><img src="/img/doacao-racao.png" alt="Ração e alimentos" class="card-doacao__img h-12"></span>
       </li>
-      <li class="flex h-20 items-center justify-center rounded-xl bg-secundaria/60">
-        <img src="/img/doacao-saude.png" alt="Remédios e cuidados de saúde" class="h-12">
+      <li class="card-doacao flex h-20 items-center justify-center rounded-xl bg-secundaria/60" data-revelar style="--atraso: 90ms">
+        <span class="card-doacao__icone"><img src="/img/doacao-saude.png" alt="Remédios e cuidados de saúde" class="card-doacao__img h-12"></span>
       </li>
-      <li class="flex h-20 items-center justify-center rounded-xl bg-secundaria/60">
-        <img src="/img/doacao-acessorios.png" alt="Cobertores, caminhas e acessórios" class="h-12">
+      <li class="card-doacao flex h-20 items-center justify-center rounded-xl bg-secundaria/60" data-revelar style="--atraso: 180ms">
+        <span class="card-doacao__icone"><img src="/img/doacao-acessorios.png" alt="Cobertores, caminhas e acessórios" class="card-doacao__img h-12"></span>
       </li>
     </ul>
   </section>
@@ -305,3 +310,4 @@
 </main>
 
 <%- include('../partials/footer') %>
+<script src="/js/revelar.js" defer></script>
