@@ -1,7 +1,7 @@
 <%# Painel do admin (GET /admin). Variáveis: titulo, animais: Animal[], mensagem: string | null %>
-<%- include('../partials/admin-topo', { mostrarSair: true }) %>
+<%- include('../partials/admin-topo', { atual: 'animais' }) %>
 
-<main class="mx-auto max-w-6xl px-4 py-16">
+<main class="max-w-6xl px-4 py-16 md:pl-28">
   <h1 class="text-2xl font-semibold">Painel</h1>
   <p class="mt-2 rounded-xl bg-secundaria/40 px-4 py-3 text-sm">🚧 Tela em desenvolvimento.</p>
   <% if (mensagem) { %><p class="mt-4 text-sm"><%= mensagem %></p><% } %>

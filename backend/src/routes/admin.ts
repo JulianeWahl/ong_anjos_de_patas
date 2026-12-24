@@ -48,6 +48,13 @@ adminRouter.post("/login", async (req, res, next) => {
 // ================= Daqui para baixo, SÓ com login =================
 adminRouter.use(exigirLogin);
 
+// Deixa o admin logado disponível em todas as views como "admin" (usado na barra do topo)
+adminRouter.use(async (req, res, next) => {
+  const id = req.session.adminId;
+  res.locals.admin = id ? await prisma.admin.findUnique({ where: { id }, select: { email: true } }) : null;
+  next();
+});
+
 adminRouter.post("/logout", (req, res, next) => {
   req.session.destroy((erro) => {
     if (erro) return next(erro);
