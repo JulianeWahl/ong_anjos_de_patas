@@ -2,7 +2,7 @@
   Cadastrar e editar animal (GET /admin/animais/novo e /admin/animais/:id/editar).
   Variáveis: titulo, animal: Animal | null, erros: Record<string,string>, valores: object
 %>
-<%- include('../partials/header') %>
+<%- include('../partials/admin-topo', { mostrarSair: true }) %>
 
 <main class="mx-auto max-w-2xl px-4 py-16">
   <h1 class="text-2xl font-semibold"><%= animal ? 'Editar ' + animal.nome : 'Novo animal' %></h1>
@@ -10,4 +10,4 @@
   <p class="mt-6"><a href="/admin" class="text-sm text-primaria hover:underline">← Voltar ao painel</a></p>
 </main>
 
-<%- include('../partials/footer') %>
+<%- include('../partials/admin-rodape') %>

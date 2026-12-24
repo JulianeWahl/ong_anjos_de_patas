@@ -1,5 +1,5 @@
 <%# Painel do admin (GET /admin). Variáveis: titulo, animais: Animal[], mensagem: string | null %>
-<%- include('../partials/header') %>
+<%- include('../partials/admin-topo', { mostrarSair: true }) %>
 
 <main class="mx-auto max-w-6xl px-4 py-16">
   <h1 class="text-2xl font-semibold">Painel</h1>
@@ -14,9 +14,6 @@
     <% }) %>
   </ul>
 
-  <form method="POST" action="/admin/logout" class="mt-10">
-    <button type="submit" class="rounded-full border border-stone-300 px-6 py-2 text-sm">Sair</button>
-  </form>
 </main>
 
-<%- include('../partials/footer') %>
+<%- include('../partials/admin-rodape') %>
