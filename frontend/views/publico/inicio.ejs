@@ -18,36 +18,37 @@
 <main class="overflow-clip">
 
   <%# ---------- Hero ---------- %>
-  <section class="relative bg-primaria">
+  <section id="hero" class="relative bg-primaria">
     <%#
-      A foto é cortada do lado esquerdo, então fica colada na borda esquerda e no fundo da seção.
-      Ela fica "dentro do fluxo" para a altura do laranja acompanhar o tamanho da foto, sem cortar.
-      O texto da direita se alinha com a borda do conteúdo das outras seções (max-w-6xl).
+      Texto à esquerda, cachorro à direita, colado na borda direita e no fundo da seção.
+      A foto fica "dentro do fluxo" para a altura do laranja acompanhar o tamanho da foto, sem cortar.
+      O texto da esquerda se alinha com a borda do conteúdo das outras seções (max-w-6xl).
     %>
-    <div class="flex flex-col-reverse pt-10 md:flex-row">
-      <img src="/img/hero-cachorro.png" alt="Cachorro da ONG usando a bandana Anjos de Patas"
-           class="relative z-10 w-64 shrink-0 self-start md:w-80 md:self-end lg:w-96">
+    <div class="flex flex-col-reverse pt-10 md:flex-row-reverse">
+      <%# Mascote animado (substitui /img/hero-cachorro.png, que continua na pasta). Só a altura é definida; proporção 18:25 é automática. %>
+      <caramelo-mascote pasta="/caramelo/frames" area="#hero"
+           class="relative z-10 mr-26 h-72 shrink-0 self-end md:mr-28 md:h-80 lg:mr-36 lg:h-100"></caramelo-mascote>
 
-      <div class="relative z-10 flex-1 px-4 pb-10 text-center md:pr-[max(1rem,calc((100vw_-_72rem)/2_+_1rem))] md:text-right">
+      <div class="relative z-10 flex-1 px-4 pb-10 text-center md:pl-[max(1rem,calc((100vw_-_72rem)/2_+_1rem))] md:text-left">
         <h1 class="font-titulo text-4xl text-stone-800 md:text-6xl">ONG ANJOS DE PATAS</h1>
-        <p class="mt-2 flex items-center justify-center gap-1 text-xl md:justify-end md:text-2xl">
+        <p class="mt-2 flex items-center justify-center gap-1 text-xl md:justify-start md:text-2xl">
           CANOINHAS | SC
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
           </svg>
         </p>
 
-        <div class="mx-auto mt-10 max-w-md space-y-2 text-base text-stone-800 md:mr-0 md:text-lg">
+        <div class="mx-auto mt-10 max-w-2xl space-y-2 text-base text-stone-800 md:ml-0 md:text-lg">
           <p>Cuidamos, protegemos e buscamos um lar para quem mais precisa.</p>
           <p>Conheça nosso trabalho, ajude como puder e faça parte dessa história.</p>
         </div>
       </div>
     </div>
 
-    <%- include('../partials/pata', { classe: 'absolute bottom-0 right-0 w-50 md:w-79' }) %>
+    <%- include('../partials/pata', { classe: 'absolute bottom-0 left-0 w-50 -scale-x-100 md:w-79' }) %>
   </section>
-
   <%- include('../partials/curva', { de: 'text-primaria', para: 'bg-white' }) %>
+
   <%# ---------- Doações / mensalista ---------- %>
   <section id="como-apoiar" class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-32 pb-20 md:grid-cols-2">
     <div class="space-y-4">
@@ -248,13 +249,13 @@
       <% } %>
     </div>
   </section>
+  <%- include('../partials/curva', { de: 'text-primaria', para: 'bg-white' }) %>
 
   <%# ---------- Eventos ---------- %>
   <section id="eventos" class="relative py-20">
     <%- include('../partials/pata', { classe: 'absolute -right-8 top-28 w-50 md:w-79' }) %>
 
     <div class="relative mx-auto max-w-6xl px-4">
-  <%- include('../partials/curva', { de: 'text-primaria', para: 'bg-white' }) %>
       <h2 class="border-l-4 border-primaria pl-3 text-xl">Nossos eventos recentes</h2>
       <p class="mt-1 max-w-xl pl-4 text-sm">
         Fazemos ações cheias de amor e solidariedade, para promover adoções e arrecadar recursos para manter nossas atividades
@@ -309,5 +310,6 @@
 
 </main>
 
-<%- include('../partials/footer') %>
 <script src="/js/revelar.js" defer></script>
+<script src="/caramelo/caramelo.js" defer></script>
+<%- include('../partials/footer') %>
