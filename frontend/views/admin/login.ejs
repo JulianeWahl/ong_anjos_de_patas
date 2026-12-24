@@ -2,11 +2,12 @@
 <%- include('../partials/admin-topo', { semFaixa: true }) %>
 
 <main class="flex min-h-screen items-center justify-center bg-fundo p-4">
-  <div class="grid min-h-[34rem] w-full max-w-4xl overflow-hidden rounded-xl bg-fundo shadow-xl ring-1 ring-black/5 md:grid-cols-[0.85fr_1fr]">
+  <div class="grid min-h-[42rem] w-full max-w-4xl overflow-hidden rounded-xl bg-fundo shadow-xl ring-1 ring-black/5 md:grid-cols-[0.85fr_1fr]">
 
-    <%# Lado esquerdo: espaço reservado para a imagem/ilustração (só no desktop) %>
-    <div class="hidden items-center justify-center bg-primaria md:flex">
+    <%# Lado esquerdo (só no desktop): texto no alto e o Caramelo parado (quadro 059, olhando para a frente) colado na base do bloco %>
+    <div class="hidden flex-col items-center justify-between bg-primaria pt-16 md:flex">
       <p class="font-titulo text-4xl tracking-wide text-white">BEM-VINDA</p>
+      <img src="/caramelo/frames/059.webp" alt="Cachorro caramelo com a bandana da ONG Anjos de Patas" class="h-80">
     </div>
 
     <%# Lado direito: formulário %>
