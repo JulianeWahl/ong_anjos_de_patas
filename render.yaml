@@ -1,0 +1,24 @@
+# Deploy no Render (render.com) → New → Blueprint → escolha este repositório.
+# O Render lê este arquivo e cria o serviço sozinho; só pede os valores com "sync: false".
+services:
+  - type: web
+    name: anjos-de-patas
+    runtime: node
+    plan: free
+    region: ohio # mesma região do banco no Neon (AWS US East 2)
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build && npm run db:deploy
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL # connection string do branch "production" do Neon
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true # o Render gera um valor aleatório
+      - key: PIX_CHAVE
+        sync: false
+      - key: PIX_NOME
+        sync: false

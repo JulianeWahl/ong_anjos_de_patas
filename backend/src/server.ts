@@ -1,5 +1,4 @@
 import "dotenv/config";
-import fs from "node:fs";
 import path from "node:path";
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
@@ -7,6 +6,7 @@ import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
 import { publicRouter } from "./routes/public.js";
 import { adminRouter } from "./routes/admin.js";
+import { fotosRouter } from "./routes/fotos.js";
 
 // ---------- Configuração (vem do .env) ----------
 const SESSION_SECRET = process.env.SESSION_SECRET;
@@ -20,8 +20,6 @@ const emProducao = process.env.NODE_ENV === "production";
 // Pastas (caminhos calculados a partir deste arquivo: backend/src/)
 const PASTA_VIEWS = path.join(import.meta.dirname, "../../frontend/views");
 const PASTA_PUBLIC = path.join(import.meta.dirname, "../../frontend/public");
-const PASTA_UPLOADS = path.join(import.meta.dirname, "../../uploads");
-fs.mkdirSync(PASTA_UPLOADS, { recursive: true });
 
 const app = express();
 
@@ -35,13 +33,12 @@ app.use(express.json()); // JSON (Insomnia, por exemplo)
 
 // ---------- Arquivos estáticos ----------
 app.use(express.static(PASTA_PUBLIC)); // /css/style.css, /img/logo.png...
-app.use("/uploads", express.static(PASTA_UPLOADS)); // fotos dos animais
 
 // ---------- Sessão ----------
 // Em produção a hospedagem fica atrás de um proxy HTTPS; isso permite o cookie "secure".
 if (emProducao) app.set("trust proxy", 1);
 
-// As sessões ficam guardadas no próprio Postgres (tabela "session", criada sozinha),
+// As sessões ficam guardadas no próprio Postgres (tabela "session", criada pelas migrations),
 // então o admin não é deslogado quando o servidor reinicia.
 const PgStore = connectPgSimple(session);
 
@@ -49,7 +46,7 @@ app.use(
   session({
     store: new PgStore({
       conString: process.env.DATABASE_URL,
-      createTableIfMissing: true,
+      createTableIfMissing: false, // a tabela "session" é criada pelas migrations do Prisma
     }),
     secret: SESSION_SECRET,
     resave: false,
@@ -65,6 +62,7 @@ app.use(
 
 // ---------- Rotas ----------
 app.use(publicRouter);
+app.use("/fotos", fotosRouter); // fotos dos animais, lidas do banco
 app.use("/admin", adminRouter);
 
 // ---------- 404: nenhuma rota respondeu ----------

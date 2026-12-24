@@ -25,4 +25,27 @@ model Animal {
   adotado     Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  foto        Foto?
+}
+
+// Foto de um animal, guardada no próprio banco (já redimensionada e em WebP).
+// Fica no banco porque o disco da hospedagem é apagado a cada deploy.
+// Apagar o animal apaga a foto junto (onDelete: Cascade).
+model Foto {
+  id        String   @id @default(uuid())
+  dados     Bytes
+  animalId  String   @unique
+  animal    Animal   @relation(fields: [animalId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+// Sessões de login do admin (usada pelo connect-pg-simple, ver server.ts).
+// Fica declarada aqui para o Prisma conhecer a tabela e nunca pedir para
+// "resetar" o banco por achar que ela é uma diferença inesperada.
+model Session {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
+  @@map("session")
 }
