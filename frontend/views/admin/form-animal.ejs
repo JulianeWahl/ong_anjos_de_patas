@@ -1,13 +1,89 @@
 <%#
   Cadastrar e editar animal (GET /admin/animais/novo e /admin/animais/:id/editar).
   Variáveis: titulo, animal: Animal | null, erros: Record<string,string>, valores: object
+
+  Envio (contrato):
+    novo:   POST /admin/animais        multipart/form-data
+    editar: POST /admin/animais/:id    multipart/form-data  (foto vazia = mantém a atual)
+    campos: nome*, especie*, idade, descricao, foto (JPG, PNG ou WEBP, até 5 MB)
+
+  Ao reexibir com erro, "valores" tem o que a pessoa digitou; senão usa os dados do animal.
 %>
 <%- include('../partials/admin-topo', { mostrarSair: true }) %>
 
-<main class="mx-auto max-w-2xl px-4 py-16">
-  <h1 class="text-2xl font-semibold"><%= animal ? 'Editar ' + animal.nome : 'Novo animal' %></h1>
-  <p class="mt-2 rounded-xl bg-secundaria/40 px-4 py-3 text-sm">🚧 Tela em desenvolvimento.</p>
-  <p class="mt-6"><a href="/admin" class="text-sm text-primaria hover:underline">← Voltar ao painel</a></p>
+<%
+  const editando = !!animal;
+  const v = (campo) => {
+    if (valores && valores[campo] !== undefined) return valores[campo];
+    if (animal && animal[campo] !== null && animal[campo] !== undefined) return animal[campo];
+    return '';
+  };
+  const classeCampo = (campo) =>
+    'mt-1 w-full rounded-xl border px-4 py-2.5 focus:border-primaria focus:outline-none ' +
+    (erros && erros[campo] ? 'border-red-500' : 'border-stone-300');
+%>
+
+<main class="mx-auto max-w-2xl px-4 py-12">
+  <a href="/admin" class="text-sm text-primaria hover:underline">← Voltar ao painel</a>
+  <h1 class="mt-4 text-2xl font-semibold"><%= editando ? 'Editar ' + animal.nome : 'Novo animal' %></h1>
+
+  <form method="POST"
+        action="<%= editando ? '/admin/animais/' + animal.id : '/admin/animais' %>"
+        enctype="multipart/form-data"
+        class="mt-8 space-y-6">
+
+    <div>
+      <label for="nome" class="text-sm font-medium">Nome <span class="text-red-600">*</span></label>
+      <input id="nome" name="nome" type="text" required value="<%= v('nome') %>" class="<%= classeCampo('nome') %>">
+      <% if (erros && erros.nome) { %><p class="mt-1 text-sm text-red-600"><%= erros.nome %></p><% } %>
+    </div>
+
+    <div>
+      <label class="text-sm font-medium">Espécie <span class="text-red-600">*</span></label>
+      <div class="mt-1">
+        <%- include('../partials/dropdown', {
+          nome: 'especie', rotulo: 'Espécie', opcoes: ['Cachorro', 'Gato', 'Outro'],
+          selecionado: v('especie'), vazio: 'Selecione', incluirVazio: false,
+          obrigatorio: true, grande: true, rotuloVisivel: false, erro: erros && erros.especie
+        }) %>
+      </div>
+    </div>
+
+    <div>
+      <label for="idade" class="text-sm font-medium">Idade (em anos)</label>
+      <input id="idade" name="idade" type="number" min="0" step="1" value="<%= v('idade') %>" class="<%= classeCampo('idade') %>">
+      <% if (erros && erros.idade) { %><p class="mt-1 text-sm text-red-600"><%= erros.idade %></p><% } %>
+    </div>
+
+    <div>
+      <label for="descricao" class="text-sm font-medium">Descrição</label>
+      <textarea id="descricao" name="descricao" rows="5" class="<%= classeCampo('descricao') %>"><%= v('descricao') %></textarea>
+      <% if (erros && erros.descricao) { %><p class="mt-1 text-sm text-red-600"><%= erros.descricao %></p><% } %>
+    </div>
+
+    <div>
+      <label for="foto" class="text-sm font-medium">Foto</label>
+      <% if (editando) { %>
+        <div class="mt-2 flex items-center gap-4">
+          <img src="<%= animal.fotoUrl || '/img/sem-foto.png' %>" alt="Foto atual de <%= animal.nome %>"
+               class="h-24 w-24 rounded-xl object-cover">
+          <p class="text-sm text-stone-500">Foto atual. Deixe o campo abaixo vazio para mantê-la.</p>
+        </div>
+      <% } %>
+      <input id="foto" name="foto" type="file" accept="image/*"
+             class="mt-2 block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-secundaria file:px-5 file:py-2 file:font-medium">
+      <p class="mt-1 text-xs text-stone-500">JPG, PNG ou WEBP, até 5 MB.</p>
+      <% if (erros && erros.foto) { %><p class="mt-1 text-sm text-red-600"><%= erros.foto %></p><% } %>
+    </div>
+
+    <div class="flex items-center gap-3 pt-2">
+      <button type="submit" class="rounded-full bg-primaria px-8 py-2.5 font-medium text-white transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primaria/50 hover:brightness-105 active:translate-y-0 active:scale-95 active:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+        <%= editando ? 'Salvar alterações' : 'Cadastrar animal' %>
+      </button>
+      <a href="/admin" class="rounded-full border border-stone-300 px-8 py-2.5 text-sm transition duration-200 hover:border-primaria hover:bg-secundaria/30 active:scale-95 motion-reduce:transition-none">Cancelar</a>
+    </div>
+  </form>
 </main>
 
+<script src="/js/dropdown.js" defer></script>
 <%- include('../partials/admin-rodape') %>
