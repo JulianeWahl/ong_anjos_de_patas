@@ -8,6 +8,7 @@
   /* Cores */
   --color-primaria: #f99a3e;   /* classes: bg-primaria, text-primaria, border-primaria... */
   --color-secundaria: #f7c98b; /* classes: bg-secundaria, text-secundaria, border-secundaria... */
+  --color-fundo: #ffffff;      /* branco do fundo das páginas. classes: bg-fundo, text-fundo, border-fundo... */
 
   /* Fontes */
   --font-sans: "Poppins", sans-serif;      /* fonte principal: já vale para todo o site */
