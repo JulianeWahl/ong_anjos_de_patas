@@ -4,17 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= titulo %></title>
-  <link rel="stylesheet" href="/css/style.css">
-</head>
+  <link rel="stylesheet" href="/css/style.css"></head>
 <body class="bg-white text-stone-800">
 
   <%# Menu do site público: NÃO tem link para /admin (regra do contrato) %>
-  <header class="bg-white">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+  <%#
+    Floating navbar: fica fixa no topo, "flutuando" sobre a página.
+    Como ela sai do fluxo, o espaçador logo abaixo ocupa o lugar dela.
+    A cor do espaçador vem de "corTopo" (padrão: branco). Na página inicial é laranja:
+      include('../partials/header', { corTopo: 'bg-primaria' })
+  %>
+  <header class="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full bg-white/90 py-3 pl-5 pr-3
+                shadow-lg ring-1 ring-black/5 backdrop-blur md:w-fit md:pl-8">
       <a href="/" class="font-titulo text-xl text-primaria md:hidden">Anjos de Patas</a>
 
       <%# Desktop %>
-      <ul class="ml-auto hidden items-center gap-8 text-sm md:flex">
+      <ul class="hidden items-center gap-8 text-sm md:flex">
         <li><a href="/" class="hover:text-primaria">Início</a></li>
         <li><a href="/sobre" class="hover:text-primaria">Sobre nós</a></li>
         <li><a href="/#como-apoiar" class="hover:text-primaria">Como apoiar?</a></li>
@@ -22,14 +28,14 @@
         <li><a href="/#procura-se" class="hover:text-primaria">Procura-se</a></li>
         <li><a href="/#eventos" class="hover:text-primaria">Eventos</a></li>
         <li>
-          <a href="/contato" class="rounded-full bg-primaria px-8 py-2 font-medium text-white hover:brightness-95">Contato</a>
+          <a href="/contato" class="rounded-full bg-primaria px-8 py-2.5 font-medium text-white hover:brightness-95">Contato</a>
         </li>
       </ul>
 
       <%# Celular: menu que abre e fecha sem JavaScript %>
       <details class="relative md:hidden">
-        <summary class="cursor-pointer list-none rounded-full bg-primaria px-4 py-2 text-sm font-medium text-white">Menu</summary>
-        <ul class="absolute right-0 z-10 mt-2 w-48 space-y-1 rounded-xl bg-white p-3 text-sm shadow-lg">
+        <summary class="cursor-pointer list-none rounded-full bg-primaria px-4 py-2.5 text-sm font-medium text-white">Menu</summary>
+        <ul class="absolute right-0 z-10 mt-3 w-48 space-y-1 rounded-2xl bg-white p-3 text-sm shadow-lg ring-1 ring-black/5">
           <li><a href="/" class="block rounded px-2 py-1 hover:bg-secundaria/40">Início</a></li>
           <li><a href="/sobre" class="block rounded px-2 py-1 hover:bg-secundaria/40">Sobre nós</a></li>
           <li><a href="/#como-apoiar" class="block rounded px-2 py-1 hover:bg-secundaria/40">Como apoiar?</a></li>
@@ -41,3 +47,4 @@
       </details>
     </nav>
   </header>
+  <div aria-hidden="true" class="h-24 <%= locals.corTopo || 'bg-white' %>"></div>

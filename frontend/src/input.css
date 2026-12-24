@@ -41,3 +41,9 @@
     }
   }
 }
+  /* A navbar é fixa: ao clicar em /#secao, para um pouco antes para o título não ficar escondido atrás dela */
+  html {
+    scroll-padding-top: 6rem;
+    scroll-behavior: smooth;
+  }
+

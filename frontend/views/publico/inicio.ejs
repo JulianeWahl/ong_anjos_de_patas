@@ -12,7 +12,7 @@
   const perdidos = locals.perdidos ?? [];
   const eventos = locals.eventos ?? [];
 %>
-<%- include('../partials/header') %>
+<%- include('../partials/header', { corTopo: 'bg-primaria' }) %>
 
 <%# overflow-clip corta as patinhas que passam da borda sem criar barra de rolagem interna %>
 <main class="overflow-clip">
