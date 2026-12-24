@@ -91,6 +91,11 @@ adminRouter.post("/animais/:id/remover", async (req, res, next) => {
   res.redirect("/admin");
 });
 
+// Configurações do site (por enquanto só abre a tela)
+adminRouter.get("/configuracoes", (req, res) => {
+  res.render("admin/configuracoes", { titulo: "Configurações" });
+});
+
 // Formulário de cadastro (por enquanto só abre a tela; o POST vem no passo do zod + multer)
 adminRouter.get("/animais/novo", (req, res) => {
   res.render("admin/form-animal", { titulo: "Novo animal", animal: null, erros: {}, valores: {} });

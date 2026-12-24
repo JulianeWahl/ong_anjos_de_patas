@@ -1,6 +1,6 @@
 <%#
   Topo das páginas do admin: sem a navbar nem o footer do site público.
-  Uso: include('../partials/admin-topo', { atual: 'animais' })   (atual: 'animais' | 'novo', marca o item ativo da sidebar)
+  Uso: include('../partials/admin-topo', { atual: 'animais' })   (atual: 'animais' | 'novo' | 'configuracoes', marca o item ativo da sidebar)
   Login: include('../partials/admin-topo', { semFaixa: true })   (sem sidebar; passar o mesmo semFaixa no admin-rodape)
 %>
 <!DOCTYPE html>
@@ -38,6 +38,12 @@
         <% }) %>
       </ul>
     </nav>
+
+    <%# Configurações: fica no fim do menu, logo acima do divisor com "Ver o site" e "Sair" %>
+    <div class="px-3 pb-3">
+      <a href="/admin/configuracoes" <%- atual === 'configuracoes' ? 'aria-current="page"' : '' %>
+         class="block rounded-xl px-4 py-2.5 text-sm font-medium transition hover:bg-white/40 aria-[current=page]:bg-white aria-[current=page]:shadow-sm">Configurações</a>
+    </div>
 
     <div class="flex gap-2 border-t border-stone-800/10 px-3 py-3 md:flex-col md:py-5">
       <a href="/" target="_blank" rel="noopener" class="block rounded-xl px-4 py-2.5 text-sm transition hover:bg-white/40">Ver o site ↗</a>
