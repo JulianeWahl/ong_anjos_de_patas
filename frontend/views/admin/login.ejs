@@ -1,0 +1,17 @@
+<%# Login do admin (GET /admin/login). Variáveis: titulo, erro: string | null %>
+<%- include('../partials/header') %>
+
+<main class="mx-auto max-w-md px-4 py-16">
+  <h1 class="text-2xl font-semibold">Entrar</h1>
+  <p class="mt-2 rounded-xl bg-secundaria/40 px-4 py-3 text-sm">🚧 Tela em desenvolvimento.</p>
+
+  <%# Formulário mínimo só para conseguir chegar ao painel; o visual final ainda será feito %>
+  <% if (erro) { %><p class="mt-4 text-sm text-red-600"><%= erro %></p><% } %>
+  <form method="POST" action="/admin/login" class="mt-6 space-y-4">
+    <input type="email" name="email" placeholder="E-mail" required class="w-full rounded-full border border-stone-300 px-4 py-2">
+    <input type="password" name="password" placeholder="Senha" required class="w-full rounded-full border border-stone-300 px-4 py-2">
+    <button type="submit" class="rounded-full bg-primaria px-8 py-2.5 font-medium text-white">Entrar</button>
+  </form>
+</main>
+
+<%- include('../partials/footer') %>

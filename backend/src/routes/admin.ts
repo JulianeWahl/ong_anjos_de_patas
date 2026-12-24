@@ -84,8 +84,18 @@ adminRouter.post("/animais/:id/remover", async (req, res, next) => {
   res.redirect("/admin");
 });
 
+// Formulário de cadastro (por enquanto só abre a tela; o POST vem no passo do zod + multer)
+adminRouter.get("/animais/novo", (req, res) => {
+  res.render("admin/form-animal", { titulo: "Novo animal", animal: null, erros: {}, valores: {} });
+});
+
+// Formulário de edição
+adminRouter.get("/animais/:id/editar", async (req, res, next) => {
+  const animal = await prisma.animal.findUnique({ where: { id: req.params.id } });
+  if (!animal) return next(); // não existe → 404
+  res.render("admin/form-animal", { titulo: `Editar ${animal.nome}`, animal, erros: {}, valores: {} });
+});
+
 // TODO (próximo passo, com zod + multer):
-//   GET  /admin/animais/novo
 //   POST /admin/animais
-//   GET  /admin/animais/:id/editar
 //   POST /admin/animais/:id
