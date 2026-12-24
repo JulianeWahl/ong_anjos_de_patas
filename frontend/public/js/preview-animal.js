@@ -37,6 +37,11 @@ if (form) {
     const el = alvo("idade");
     el.textContent = `${idade} ano(s)`;
     el.classList.toggle("hidden", idade === "");
+
+    // Procura-se usa outro botão e outra seção do site
+    const procura = campo("tipo").value === "Procura-se";
+    alvo("botao").textContent = procura ? "Entre em contato" : "Saiba mais sobre mim";
+    alvo("legenda").textContent = `Assim o animal aparece em ${procura ? "Procura-se" : "Adoção"}.`;
   };
 
   // "input" cobre digitação; "change" cobre o dropdown de espécie e o arquivo de foto
