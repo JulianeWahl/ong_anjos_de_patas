@@ -1,27 +1,28 @@
+  <%# Curva do branco da página para o laranja do footer %>
+  <%- include('curva', { de: 'text-white', para: 'bg-primaria', espelhar: true }) %>
   <footer class="bg-primaria text-stone-800">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 text-sm sm:grid-cols-2 lg:grid-cols-5">
-      <div class="lg:col-span-2 flex items-center gap-6">
-        <%# TODO: trocar pelo logo da ONG (/img/logo.png) quando chegar %>
-        <span class="font-titulo text-3xl">LOGO</span>
-        <p class="max-w-48">Juntos, podemos transformar vidas de quatro patas</p>
+    <div class="mx-auto max-w-6xl px-4 py-12 text-sm">
+
+      <%# 1ª linha: logo, frase e CNPJ à esquerda; créditos à direita %>
+      <div class="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <div class="flex flex-col items-start gap-3">
+          <a href="/" class="shrink-0">
+            <img src="/img/logo.png" alt="ONG Anjos de Patas" class="h-auto w-32.5 md:w-39.5">
+          </a>
+          <p class="max-w-56">Juntos, podemos transformar vidas de quatro patas</p>
+          <p class="text-xs"><span class="font-semibold">CNPJ:</span> 11.980.820/0001-03</p>
+        </div>
+
+        <div class="sm:text-right">
+          <p>© <%= new Date().getFullYear() %> ONG Anjos de Patas</p>
+          <p>Site desenvolvido por Juliane Wahl e Sthefany Souza</p>
+        </div>
       </div>
 
-      <div>
-        <h2 class="mb-2 font-semibold uppercase">Menu</h2>
-        <ul class="space-y-1">
-          <li><a href="/" class="hover:underline">Início</a></li>
-          <li><a href="/sobre" class="hover:underline">Sobre nós</a></li>
-          <li><a href="/#como-apoiar" class="hover:underline">Como apoiar?</a></li>
-          <li><a href="/#adocao" class="hover:underline">Adoção</a></li>
-          <li><a href="/#procura-se" class="hover:underline">Procura-se</a></li>
-          <li><a href="/#eventos" class="hover:underline">Eventos</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="mb-2 font-semibold uppercase">Contatos</h2>
-        <%# Ícones usam currentColor, então seguem a cor do texto %>
-        <ul class="space-y-1">
+      <%# 2ª linha: contatos lado a lado. Ícones usam currentColor, então seguem a cor do texto %>
+      <div class="mt-8 flex flex-col gap-3 border-t border-stone-800/20 pt-6 sm:flex-row sm:items-center sm:gap-8">
+        <h2 class="font-semibold uppercase">Contatos</h2>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
           <li>
             <a href="https://wa.me/5547996709362" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:underline">
               <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -53,12 +54,6 @@
         </ul>
       </div>
 
-      <div>
-        <h2 class="mb-2 font-semibold uppercase">CNPJ</h2>
-        <p>11.980.820/0001-03</p>
-        <p class="mt-4">© <%= new Date().getFullYear() %> ONG Anjos de Patas</p>
-        <p>Site desenvolvido por Juliane Wahl e Sthefany Souza</p>
-      </div>
     </div>
   </footer>
 </body>
