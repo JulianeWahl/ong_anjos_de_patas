@@ -23,6 +23,8 @@ document.querySelectorAll("[data-dropdown]").forEach((dropdown) => {
   const escolher = (opcao) => {
     opcoes.forEach((o) => o.setAttribute("aria-selected", String(o === opcao)));
     input.value = opcao.dataset.valor;
+    texto.classList.remove("text-stone-500");
+    dropdown.querySelector("[data-dropdown-erro]")?.classList.add("hidden");
     texto.textContent = opcao.textContent.trim();
     fechar();
     botao.focus();
@@ -39,6 +41,17 @@ document.querySelectorAll("[data-dropdown]").forEach((dropdown) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); escolher(opcao); }
       if (e.key === "Escape" || e.key === "Tab") { fechar(); if (e.key === "Escape") botao.focus(); }
     });
+  });
+});
+
+// Dropdown obrigatório: não deixa o formulário seguir sem uma escolha
+document.querySelectorAll("[data-dropdown][data-obrigatorio]").forEach((dropdown) => {
+  const input = dropdown.querySelector("input[type=hidden]");
+  input.form?.addEventListener("submit", (e) => {
+    if (input.value) return;
+    e.preventDefault();
+    dropdown.querySelector("[data-dropdown-erro]")?.classList.remove("hidden");
+    dropdown.querySelector("[data-dropdown-botao]").focus();
   });
 });
 

@@ -2,34 +2,55 @@
   Dropdown personalizado na cor do projeto. Precisa do script /js/dropdown.js na página.
   Uso (dentro de uma tag de include):
     include('../partials/dropdown', { nome: 'sexo', rotulo: 'Sexo', opcoes: ['Macho', 'Fêmea'] })
-  A primeira opção é sempre "Todos" (valor vazio).
+
+  Opções (todas opcionais; o padrão é o dropdown pequeno dos filtros, com "Todos" como 1ª opção):
+    selecionado    valor já escolhido (ex.: ao editar um cadastro)
+    vazio          texto da opção/placeholder sem valor (padrão 'Todos')
+    incluirVazio   false = não mostra a opção vazia na lista (padrão true)
+    obrigatorio    true = o formulário não envia sem escolher (mostra aviso)
+    grande         true = versão de formulário (largura total, mais alto)
+    rotuloVisivel  false = rótulo só para leitores de tela (padrão true)
+    erro           mensagem de erro do servidor (borda e texto vermelhos)
 %>
-<div class="group relative flex flex-col gap-1" data-dropdown>
-  <span class="pl-1 text-[10px]" id="rotulo-<%= nome %>"><%= rotulo %></span>
-  <input type="hidden" name="<%= nome %>" value="">
+<%
+  const _selecionado = locals.selecionado ?? '';
+  const _vazio = locals.vazio ?? 'Todos';
+  const _incluirVazio = locals.incluirVazio ?? true;
+  const _grande = locals.grande ?? false;
+  const _lista = _incluirVazio ? ['', ...opcoes] : opcoes;
+  const _tamBotao = _grande ? 'h-11 w-full rounded-xl px-4 text-sm' : 'h-8 w-32 rounded-full px-3 text-xs';
+  const _corBorda = locals.erro ? 'border-red-500' : (_grande ? 'border-stone-300' : 'border-primaria');
+  const _focoGrande = _grande ? 'focus-visible:border-primaria group-data-[aberto]:border-primaria' : 'focus-visible:ring-2 focus-visible:ring-secundaria group-data-[aberto]:ring-2 group-data-[aberto]:ring-secundaria';
+  const _tamLista = _grande ? 'w-full text-sm' : 'w-32 text-xs';
+  const _tamOpcao = _grande ? 'px-4 py-2.5' : 'px-3 py-1.5';
+%>
+<div class="group relative flex flex-col gap-1" data-dropdown<%= locals.obrigatorio ? ' data-obrigatorio' : '' %>>
+  <span class="<%= (locals.rotuloVisivel ?? true) ? 'pl-1 text-[10px]' : 'sr-only' %>" id="rotulo-<%= nome %>"><%= rotulo %></span>
+  <input type="hidden" name="<%= nome %>" value="<%= _selecionado %>">
 
   <button type="button" data-dropdown-botao
           aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rotulo-<%= nome %>"
-          class="flex h-8 w-32 items-center justify-between rounded-full border border-primaria bg-white px-3 text-xs
-                 transition hover:bg-secundaria/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-secundaria
-                 group-data-[aberto]:ring-2 group-data-[aberto]:ring-secundaria">
-    <span data-dropdown-valor>Todos</span>
-    <svg class="h-3 w-3 text-primaria transition-transform group-data-[aberto]:rotate-180"
+          class="flex items-center justify-between border bg-white <%= _tamBotao %> <%= _corBorda %> <%= _focoGrande %>
+                 transition hover:bg-secundaria/20 focus:outline-none">
+    <span data-dropdown-valor class="<%= _selecionado ? '' : (_grande ? 'text-stone-500' : '') %>"><%= _selecionado || _vazio %></span>
+    <svg class="h-3 w-3 <%= _grande ? 'text-stone-500' : 'text-primaria' %> transition-transform group-data-[aberto]:rotate-180"
          viewBox="0 0 20 20" aria-hidden="true">
       <path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </button>
 
   <ul role="listbox" aria-labelledby="rotulo-<%= nome %>"
-      class="absolute left-0 top-full z-20 mt-1 hidden w-32 overflow-hidden rounded-2xl border border-secundaria
-             bg-white p-1 text-xs shadow-lg group-data-[aberto]:block">
-    <% ['', ...opcoes].forEach((opcao, i) => { %>
-      <li role="option" tabindex="-1" data-valor="<%= opcao %>" aria-selected="<%= i === 0 %>"
-          class="flex cursor-pointer items-center justify-between rounded-xl px-3 py-1.5 outline-none
+      class="absolute left-0 top-full z-20 mt-1 hidden overflow-hidden rounded-2xl border border-secundaria
+             bg-white p-1 shadow-lg group-data-[aberto]:block <%= _tamLista %>">
+    <% _lista.forEach((opcao) => { %>
+      <li role="option" tabindex="-1" data-valor="<%= opcao %>" aria-selected="<%= opcao === _selecionado %>"
+          class="flex cursor-pointer items-center justify-between rounded-xl outline-none <%= _tamOpcao %>
                  hover:bg-secundaria/40 focus:bg-secundaria/40
                  aria-selected:bg-primaria aria-selected:font-medium aria-selected:text-white">
-        <%= opcao || 'Todos' %>
+        <%= opcao || _vazio %>
       </li>
     <% }) %>
   </ul>
+
+  <p data-dropdown-erro class="pl-1 text-sm text-red-600 <%= locals.erro ? '' : 'hidden' %>"><%= locals.erro || (rotulo + ' é obrigatório') %></p>
 </div>
