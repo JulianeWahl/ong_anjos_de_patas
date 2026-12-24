@@ -52,7 +52,12 @@
       const _email = locals.admin && locals.admin.email ? locals.admin.email : '';
       const _nome = _email ? _email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\p{L}/gu, (c) => c.toUpperCase()) : 'Administrador';
     %>
+    <%
+      // Dia de hoje no horário de Brasília (o servidor pode estar em UTC)
+      const _hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' });
+    %>
     <div class="flex items-center justify-end gap-3 px-4 pt-4 md:px-8">
+      <p class="mr-2 hidden text-sm capitalize text-stone-500 sm:block"><%= _hoje %></p>
       <button type="button" disabled title="Notificações em breve" aria-label="Notificações (em breve)"
               class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-500">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
