@@ -47,8 +47,9 @@
     <%- include('../partials/pata', { classe: 'absolute bottom-0 right-0 w-50 md:w-79' }) %>
   </section>
 
+  <%- include('../partials/curva', { de: 'text-primaria', para: 'bg-white' }) %>
   <%# ---------- Doações / mensalista ---------- %>
-  <section id="como-apoiar" class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
+  <section id="como-apoiar" class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-32 pb-20 md:grid-cols-2">
     <div class="space-y-4">
       <h2 class="border-l-4 border-primaria pl-3 text-xl">
         Gostaria de contribuir para a família ONG Anjos de Patas como
@@ -174,7 +175,8 @@
   </section>
 
   <%# ---------- Procura-se ---------- %>
-  <section id="procura-se" class="relative mt-10 bg-primaria py-14">
+  <div class="mt-10"><%- include('../partials/curva', { de: 'text-white', para: 'bg-primaria', espelhar: true }) %></div>
+  <section id="procura-se" class="relative bg-primaria py-14">
     <%- include('../partials/pata', { classe: 'absolute -left-10 bottom-6 w-50 -scale-x-100 md:w-79' }) %>
 
     <div class="relative mx-auto max-w-6xl px-4">
@@ -247,6 +249,7 @@
     <%- include('../partials/pata', { classe: 'absolute -right-8 top-28 w-50 md:w-79' }) %>
 
     <div class="relative mx-auto max-w-6xl px-4">
+  <%- include('../partials/curva', { de: 'text-primaria', para: 'bg-white' }) %>
       <h2 class="border-l-4 border-primaria pl-3 text-xl">Nossos eventos recentes</h2>
       <p class="mt-1 max-w-xl pl-4 text-sm">
         Fazemos ações cheias de amor e solidariedade, para promover adoções e arrecadar recursos para manter nossas atividades
